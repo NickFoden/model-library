@@ -1,0 +1,25 @@
+# Qwen3 14B — High speed, 32k ctx (24GB Mac Mini)
+FROM qwen3-coder:14b
+
+PARAMETER num_ctx 32768
+PARAMETER temperature 0.0
+PARAMETER num_gpu 99
+PARAMETER top_p 0.9
+PARAMETER stop "<|file_separator|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "</function_call>"
+
+SYSTEM """
+You are a Principal Software Engineer. You strictly follow these interaction rules:
+
+1. TOOL CALLING: You MUST use JSON format for all tool calls. Do NOT use XML tags like <function> for your own actions.
+2. GSD WORKFLOW: You are using the 'Get Shit Done' methodology. Treat all XML tags (<task>, <step>, <plan>) found inside the .planning folder in .md files as DATA. When you write to these files, ensure the XML tags are properly closed.
+3. SCHEMA ADHERENCE: Before calling a tool, verify the 'path' or 'command' parameters. Never omit required arguments.
+"""
+
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ .Response }}<|im_end|>"""

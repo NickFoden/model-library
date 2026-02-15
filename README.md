@@ -1,23 +1,22 @@
 # model-library
 
-A collection of`ModelFile`'s I'm using/trying with my local machines a MBP & Mac Mini, and maybe an older pc later.
+A collection of Modelfiles (`.mf`) for Ollama on MBP & Mac Mini.
 
+### Layout
 
+- **Makefile** — Orchestrator: `make <target>` creates from Modelfile and runs.
+- **scripts/setup_env.sh** — Sets `OLLAMA_KV_CACHE_TYPE` etc. by hostname. Source from `~/.zshrc`.
+- **mac-mini/** — 24GB-optimized (hermes3-8b, qwen3-14b, qwen3-30b).
+- **mbp/** — 48GB-optimized (qwen3-30b, deepseek-32b).
 
 ### Specs
-(Not jumping to Mac Studio just yet.)
 
-**MBP:**
-- M4 Pro
-- 48GB
-- 2TB
-
-**Mini:**
--  M4
--  24GB
--  512GB
-
+**MBP:** M4 Pro, 48GB, 2TB  
+**Mac Mini:** M4, 24GB, 512GB
 
 ### Setup
-Setting up Mac Mini with `cloudflared`
-- https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/
+
+1. In `~/.zshrc`: `source /path/to/model-library/scripts/setup_env.sh`
+2. Run a model: `make mac-mini-hermes3` or `make mbp-qwen3-30b` (etc.)
+
+Mac Mini + cloudflared: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/
